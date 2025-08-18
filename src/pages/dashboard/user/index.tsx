@@ -1,3 +1,5 @@
+import React, { Suspense } from "react";
+
 import {
   Table,
   TableBody,
@@ -7,7 +9,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { EditUserDialog, ViewUserDialog } from "@/components/dialogs";
 import PaginationComponents from "@/components/pagination";
 import { UserTableSkeleton } from "@/components/skeleton/UserTableSkeleton";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,13 @@ import { useUser } from "@/hooks/useUser";
 import { formatUserDate } from "@/lib/utils";
 import { Eye, SquarePen } from "lucide-react";
 import { Link } from "react-router";
+
+const EditUserDialog = React.lazy(
+  () => import("@/components/dialogs/UserDialogs/EditUserDialog"),
+);
+const ViewUserDialog = React.lazy(
+  () => import("@/components/dialogs/UserDialogs/ViewUserDialog"),
+);
 
 const User = () => {
   // Fetch users with pagination
@@ -130,7 +138,9 @@ const User = () => {
                         </DialogTrigger>
 
                         {selectedUserId && (
-                          <EditUserDialog id={selectedUserId} />
+                          <Suspense fallback={<div>Loading...</div>}>
+                            <EditUserDialog id={selectedUserId} />
+                          </Suspense>
                         )}
                       </form>
                     </Dialog>
